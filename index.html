@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishi Mitra Voice Assistant</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f7f0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  #vapi-container {
+    width: 400px;
+    height: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<h2>Krishi Mitra - Agriculture Assistant</h2>
+<div id="vapi-container"></div>
+
+<!-- VAPI SDK -->
+<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async></script>
+
+<script>
+  window.addEventListener("vapi-ready", async () => {
+    const widget = window.VAPI_WIDGET;
+
+    // Mount widget
+    widget.mount("#vapi-container", {
+      assistantId: "7d7746ed-2852-4163-9979-230098057d79",
+      publicKey: "9bfd3b85-3940-4710-ae71-fdbc2c3eb8cc",
+      mode: "voice",
+      theme: "dark",
+      voiceShowTranscript: true,
+      size: "medium",
+      startButtonText: "Start",
+      endButtonText: "End Call",
+      chatFirstMessage: "Hello! I am Krishi Mitra, your agriculture assistant. Ask me anything about crops, irrigation, or fertilizers.",
+      consentRequired: false
+    });
+
+    console.log("VAPI widget mounted");
+
+    // Auto start voice interaction after first click
+    const startBtn = document.querySelector(".vapi-cta-button");
+    if (startBtn) {
+      startBtn.click(); // triggers microphone permission
+    }
+
+    // Play voice responses automatically
+    widget.on("voice-response", (audioBlob) => {
+      const audioURL = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioURL);
+      audio.play();
+      console.log("Voice response played");
+    });
+
+    // Optional: log text responses
+    widget.on("message", (msg) => {
+      console.log("Assistant text:", msg);
+    });
+  });
+</script>
+
+</body>
+</html>
